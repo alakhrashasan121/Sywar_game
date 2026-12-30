@@ -43,7 +43,7 @@ jobs:
           END
           cat > app/src/main/AndroidManifest.xml <<'END'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-              <application android:label="حسون الثورة"
+              <application android:label="SY WAR"
                   android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
                   <activity android:name=".MainActivity"
                       android:exported="true"
