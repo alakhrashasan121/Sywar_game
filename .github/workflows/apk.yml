@@ -97,6 +97,15 @@ jobs:
               protected void onResume() { super.onResume(); web.onResume(); web.resumeTimers(); }
           }
           END
+      - name: Add icon
+        run: |
+          img=$(find . -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) | head -n 1)
+          if [ -n "$img" ]; then
+            ext=$(echo "${img##*.}" | tr 'A-Z' 'a-z')
+            mkdir -p android/app/src/main/res/drawable-nodpi
+            cp "$img" "android/app/src/main/res/drawable-nodpi/icon.$ext"
+            sed -i 's|<application |<application android:icon="@drawable/icon" |' android/app/src/main/AndroidManifest.xml
+          fi
       - name: Build
         run: gradle -p android assembleDebug
       - uses: actions/upload-artifact@v4
